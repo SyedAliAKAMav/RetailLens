@@ -1,0 +1,36 @@
+# RetailLens | Interview lab
+## How to tell the story (90 seconds)
+“I built an AI-assisted practice case study using synthetic online retail data, then worked through the SQL and validated the results. I wanted to answer three questions: what drove revenue movement, what availability might cost and which customers return. I built a session-grain fact view and reconciled sales to orders. I compared two full trading weeks, decomposed revenue into sessions, conversion and order value, estimated the stock-out gap using matched historical in-stock sessions, and analysed first-observed purchase cohorts. The largest revenue bridge component was conversion, so I'd prioritise an app investigation and availability recovery. These are diagnostic findings rather than causal proof; I'd ask for funnel and release data and design a holdout test for retention.” Only say you worked through the queries once you have done so.
+
+## Seven-day practical plan (3 hours per day)
+1. **SQL grain & joins** (90 min): open schema.sql and explain primary/foreign keys, LEFT JOIN and NULL. Run `SELECT COUNT(*),COUNT(order_id),SUM(revenue_pence) FROM session_fact;`. Then write channel revenue and conversion without copying. (60 min) compare with 01_sales.sql; (30 min) explain why a one-to-many join inflates sales.
+2. **SQL windows & CTEs** (90 min): build daily revenue with `GROUP BY day`; use `LAG(revenue) OVER (ORDER BY day)` and `SUM(revenue) OVER (ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)`. (60 min) write a per-category SKU ranking with `DENSE_RANK()` and top 3 filter in a CTE. (30 min) explain window vs aggregate.
+3. **Commercial analysis**: calculate current and previous total sessions, orders, conversion and AOV. Reproduce bridge by hand; break out app/web and in-stock conversion, then source mix. Explain why comparing identical weekdays matters. Prepare a two-minute recommendation. Read the executive brief *after* attempting this.
+4. **Stock-outs**: recreate baseline CTE and its join. Calculate coverage and sensitivity at 80%, 100%, 120% of historical expected demand. Discuss substitute sales, unmet demand, delayed purchases, price, seasonality, margin, app issues and uncertainty. Avoid adding this estimate to the sales bridge.
+5. **Customer behaviour**: derive first observed purchase per identified customer, then deduplicate customer/month before calculating cohort size and retention. Rebuild 03_cohorts.sql from scratch. Explain why incomplete cohorts and anonymous orders are excluded. Recreate RFM thresholds; test alternative 30/90-day inactivity. CLV requires margin and future behaviour assumptions; RFM is not CLV. Design a retention campaign holdout.
+6. **Automation & Databricks**: understand generate.py, analyze.py, quality gate and repeatable CSV refresh. Learn Spark DataFrames, Spark SQL, Delta tables, Databricks notebooks and scheduled jobs. Port the core SQL logic to Spark syntax; `date_trunc('MONTH', day)`, `months_between`, `datediff` instead of SQLite string arithmetic/julianday. This project uses SQLite, not a cloud platform. Explain partition pruning, shuffle on joins/groupBy, and why you should avoid `.collect()` on large datasets. Use the CSV output to create one Power BI report if time remains.
+7. **Mock assessment**: 45 minutes SQL without assistance; 30 minutes sales case; 30 minutes stock-out case; 30 minutes customer retention case; 30 minutes competency answers from real experience; 15 minutes feedback. Rehearse what you did independently vs what AI generated.
+
+## Core interview technicalities
+- **Grain:** session_fact has exactly one row per session; orders is unique on session_id. Real retail baskets typically have many line items, so aggregate order lines before joining to sessions. COUNT(order_id) counts matched non-NULL orders; COUNT(*) counts all sessions.
+- **Metrics:** conversion = orders/sessions, AOV = revenue/orders, revenue = sessions × conversion × AOV. Compare conversion in percentage points rather than only relative percentages. Use NULLIF for zero denominators.
+- **Bridge:** replace traffic first holding previous conversion and AOV fixed; replace conversion holding current traffic and previous AOV fixed; replace AOV holding both current. The total reconciles but component allocations depend on order. It is a mathematical decomposition, not proof of causation.
+- **Stock-out estimate:** expected matched gross sales = sum of historical revenue/session for exposed sessions. Observed alternative revenue is subtracted. Estimate excludes unmatched sessions and is sensitive to selection and demand shifts. A matched historical baseline is not an experiment.
+- **Cohorts:** group by first observed purchase month; denominator is unique buyers in that cohort; numerator is distinct buyers returning in calendar month k. Monthly repeat rates can rise and fall; not survival probabilities. Right censoring excludes unfinished months; left censoring means first observed is not necessarily first ever.
+- **RFM:** recency in days, frequency of orders, monetary gross revenue. Thresholds are business assumptions to validate. High-value customers and inactive customers can overlap; priority rules make segments disjoint.
+- **Trusted data:** reconcile row counts and sales, validate keys and date coverage, investigate anomalies, agree definitions, make refresh repeatable and stop publication on failed checks. Real-world adds freshness, schema tests, lineage and access controls.
+- **Experiment:** randomise eligible customers to treatment/control, agree primary metric and guardrails, define sample size and exposure period, analyse intention-to-treat and incremental margin. Don't confuse correlation with uplift.
+
+## Practice SQL (do these before viewing project queries)
+1. Calculate sales and conversion by channel for each of the two weeks. Why not average daily conversion rates? (Hint: ratio of sums.)
+2. Find the five products with the most current-week out-of-stock sessions. Rank by category.
+3. Find customers with at least three orders and no order in the previous 60 days. Use HAVING and MAX(day).
+4. Calculate daily revenue and seven-day rolling sum using a CTE and window function. Explain the first six days.
+5. Find first-purchase customers acquired through each acquisition channel, then compare M1 retention with adequate sample sizes; explicitly exclude incomplete cohorts.
+6. Check for duplicate session IDs after joining orders and availability. How would you adapt the data model for multiple order lines?
+
+## Commercial interview framework
+Clarify the metric and period → validate data and definitions → decompose the KPI → segment and compare like with like → quantify size and uncertainty → recommend action, owner and success metric → verify impact. Never claim a cause from a chart. If asked why the app conversion fell, say what evidence would establish the cause: product mix, marketing, platform version, payment errors and funnel steps. These latter event fields are not present here.
+
+## CV bullet (only after completing exercises)
+Developed a reproducible online retail analytics case study using SQL and Python across 98k+ synthetic sessions, analysing revenue drivers, stock-out exposure and customer retention; automated data-quality checks and translated findings into prioritised commercial recommendations.
