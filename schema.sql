@@ -1,0 +1,10 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE products (product_id INTEGER PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, price_pence INTEGER NOT NULL CHECK(price_pence>0));
+CREATE TABLE customers (customer_id INTEGER PRIMARY KEY, joined_date TEXT NOT NULL, acquisition_channel TEXT NOT NULL);
+CREATE TABLE availability (day TEXT NOT NULL, product_id INTEGER NOT NULL REFERENCES products, in_stock INTEGER NOT NULL CHECK(in_stock IN(0,1)), PRIMARY KEY(day,product_id));
+CREATE TABLE sessions (session_id INTEGER PRIMARY KEY, day TEXT NOT NULL, customer_id INTEGER REFERENCES customers, channel TEXT NOT NULL CHECK(channel IN('Web','App')), source TEXT NOT NULL, product_id INTEGER NOT NULL REFERENCES products, FOREIGN KEY(day,product_id) REFERENCES availability(day,product_id));
+CREATE TABLE orders (order_id INTEGER PRIMARY KEY, session_id INTEGER NOT NULL UNIQUE REFERENCES sessions, product_id INTEGER NOT NULL REFERENCES products, quantity INTEGER NOT NULL CHECK(quantity>0), unit_price_pence INTEGER NOT NULL CHECK(unit_price_pence>0));
+CREATE INDEX sessions_day ON sessions(day);
+CREATE INDEX sessions_customer ON sessions(customer_id,day);
+CREATE INDEX sessions_product ON sessions(product_id,channel,day);
+CREATE VIEW session_fact AS SELECT s.session_id,s.day,s.customer_id,s.channel,s.source,s.product_id,p.category,a.in_stock,o.order_id,o.product_id AS purchased_product_id,COALESCE(o.quantity,0) AS units,COALESCE(o.quantity*o.unit_price_pence,0) AS revenue_pence FROM sessions s JOIN products p USING(product_id) JOIN availability a ON a.day=s.day AND a.product_id=s.product_id LEFT JOIN orders o USING(session_id);
