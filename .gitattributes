@@ -1,0 +1,4 @@
+# Generated offline dashboard; source template remains counted.
+output/dashboard.html linguist-generated=true
+output/*.csv linguist-generated=true
+output/results.json linguist-generated=true
