@@ -1,0 +1,7 @@
+check_name,passed
+session grain preserved,1
+revenue reconciles,1
+purchased items available,1
+customer created before session,1
+no foreign key violations,1
+no missing dates,1
