@@ -1,0 +1,513 @@
+{
+  "views": {
+    "All": {
+      "previous": {
+        "sessions": 3979,
+        "orders": 392,
+        "revenue": 17214,
+        "conversion": 0.09851721538074894,
+        "aov": 43.91326530612245
+      },
+      "current": {
+        "sessions": 3780,
+        "orders": 254,
+        "revenue": 9143,
+        "conversion": 0.0671957671957672,
+        "aov": 35.996062992125985
+      },
+      "drivers": [
+        -860.9163106308118,
+        -5199.114301614087,
+        -2010.9693877551015
+      ]
+    },
+    "App": {
+      "previous": {
+        "sessions": 1686,
+        "orders": 194,
+        "revenue": 8719,
+        "conversion": 0.11506524317912219,
+        "aov": 44.94329896907217
+      },
+      "current": {
+        "sessions": 1592,
+        "orders": 103,
+        "revenue": 3718,
+        "conversion": 0.06469849246231156,
+        "aov": 36.09708737864078
+      },
+      "drivers": [
+        -486.11269276393836,
+        -3603.7275134216293,
+        -911.1597938144329
+      ]
+    },
+    "Web": {
+      "previous": {
+        "sessions": 2293,
+        "orders": 198,
+        "revenue": 8495,
+        "conversion": 0.08634976013955517,
+        "aov": 42.9040404040404
+      },
+      "current": {
+        "sessions": 2188,
+        "orders": 151,
+        "revenue": 5425,
+        "conversion": 0.0690127970749543,
+        "aov": 35.9271523178808
+      },
+      "drivers": [
+        -388.9991277802006,
+        -1627.4907712096986,
+        -1053.5101010101002
+      ]
+    }
+  },
+  "sales": [
+    {
+      "period": "Current",
+      "channel": "App",
+      "sessions": 1592,
+      "orders": 103,
+      "revenue_pence": 371800,
+      "conversion": 0.06469849246231156,
+      "aov_pence": 3609.7087378640776
+    },
+    {
+      "period": "Current",
+      "channel": "Web",
+      "sessions": 2188,
+      "orders": 151,
+      "revenue_pence": 542500,
+      "conversion": 0.0690127970749543,
+      "aov_pence": 3592.7152317880796
+    },
+    {
+      "period": "Previous",
+      "channel": "App",
+      "sessions": 1686,
+      "orders": 194,
+      "revenue_pence": 871900,
+      "conversion": 0.11506524317912219,
+      "aov_pence": 4494.329896907217
+    },
+    {
+      "period": "Previous",
+      "channel": "Web",
+      "sessions": 2293,
+      "orders": 198,
+      "revenue_pence": 849500,
+      "conversion": 0.08634976013955517,
+      "aov_pence": 4290.404040404041
+    }
+  ],
+  "stock": [
+    {
+      "name": "Wool jumper",
+      "channel": "App",
+      "exposed_sessions": 177,
+      "matched_sessions": 177,
+      "expected_pence": 120883.76530825843,
+      "observed_pence": 13300,
+      "gap_pence": 107583.76530825843
+    },
+    {
+      "name": "Wool jumper",
+      "channel": "Web",
+      "exposed_sessions": 218,
+      "matched_sessions": 218,
+      "expected_pence": 124544.95613703031,
+      "observed_pence": 42600,
+      "gap_pence": 81944.95613703031
+    },
+    {
+      "name": "Cotton bedding",
+      "channel": "App",
+      "exposed_sessions": 143,
+      "matched_sessions": 143,
+      "expected_pence": 91227.38997429202,
+      "observed_pence": 11200,
+      "gap_pence": 80027.38997429202
+    },
+    {
+      "name": "Cotton bedding",
+      "channel": "Web",
+      "exposed_sessions": 200,
+      "matched_sessions": 200,
+      "expected_pence": 90424.60695116277,
+      "observed_pence": 15000,
+      "gap_pence": 75424.60695116277
+    },
+    {
+      "name": "Body wash",
+      "channel": "App",
+      "exposed_sessions": 12,
+      "matched_sessions": 12,
+      "expected_pence": 4083.5820895522393,
+      "observed_pence": 800,
+      "gap_pence": 3283.5820895522393
+    },
+    {
+      "name": "Body wash",
+      "channel": "Web",
+      "exposed_sessions": 11,
+      "matched_sessions": 11,
+      "expected_pence": 1542.857142857143,
+      "observed_pence": 0,
+      "gap_pence": 1542.857142857143
+    },
+    {
+      "name": "Fragrance",
+      "channel": "Web",
+      "exposed_sessions": 12,
+      "matched_sessions": 12,
+      "expected_pence": 2953.846153846154,
+      "observed_pence": 1600,
+      "gap_pence": 1353.846153846154
+    },
+    {
+      "name": "Fragrance",
+      "channel": "App",
+      "exposed_sessions": 13,
+      "matched_sessions": 13,
+      "expected_pence": 0,
+      "observed_pence": 800,
+      "gap_pence": -800
+    }
+  ],
+  "cohorts": [
+    {
+      "cohort": "2026-06",
+      "month_index": 0,
+      "cohort_size": 389,
+      "active": 389,
+      "retention": 1
+    },
+    {
+      "cohort": "2026-06",
+      "month_index": 1,
+      "cohort_size": 389,
+      "active": 277,
+      "retention": 0.712082262210797
+    },
+    {
+      "cohort": "2026-06",
+      "month_index": 2,
+      "cohort_size": 389,
+      "active": 183,
+      "retention": 0.4704370179948586
+    },
+    {
+      "cohort": "2026-06",
+      "month_index": 3,
+      "cohort_size": 389,
+      "active": 146,
+      "retention": 0.37532133676092544
+    },
+    {
+      "cohort": "2026-06",
+      "month_index": 4,
+      "cohort_size": 389,
+      "active": 120,
+      "retention": 0.30848329048843187
+    },
+    {
+      "cohort": "2026-06",
+      "month_index": 5,
+      "cohort_size": 389,
+      "active": 112,
+      "retention": 0.2879177377892031
+    },
+    {
+      "cohort": "2026-07",
+      "month_index": 0,
+      "cohort_size": 378,
+      "active": 378,
+      "retention": 1
+    },
+    {
+      "cohort": "2026-07",
+      "month_index": 1,
+      "cohort_size": 378,
+      "active": 204,
+      "retention": 0.5396825396825397
+    },
+    {
+      "cohort": "2026-07",
+      "month_index": 2,
+      "cohort_size": 378,
+      "active": 144,
+      "retention": 0.38095238095238093
+    },
+    {
+      "cohort": "2026-07",
+      "month_index": 3,
+      "cohort_size": 378,
+      "active": 115,
+      "retention": 0.30423280423280424
+    },
+    {
+      "cohort": "2026-07",
+      "month_index": 4,
+      "cohort_size": 378,
+      "active": 112,
+      "retention": 0.2962962962962963
+    },
+    {
+      "cohort": "2026-08",
+      "month_index": 0,
+      "cohort_size": 415,
+      "active": 415,
+      "retention": 1
+    },
+    {
+      "cohort": "2026-08",
+      "month_index": 1,
+      "cohort_size": 415,
+      "active": 166,
+      "retention": 0.4
+    },
+    {
+      "cohort": "2026-08",
+      "month_index": 2,
+      "cohort_size": 415,
+      "active": 155,
+      "retention": 0.37349397590361444
+    },
+    {
+      "cohort": "2026-08",
+      "month_index": 3,
+      "cohort_size": 415,
+      "active": 119,
+      "retention": 0.28674698795180725
+    },
+    {
+      "cohort": "2026-09",
+      "month_index": 0,
+      "cohort_size": 436,
+      "active": 436,
+      "retention": 1
+    },
+    {
+      "cohort": "2026-09",
+      "month_index": 1,
+      "cohort_size": 436,
+      "active": 148,
+      "retention": 0.3394495412844037
+    },
+    {
+      "cohort": "2026-09",
+      "month_index": 2,
+      "cohort_size": 436,
+      "active": 130,
+      "retention": 0.2981651376146789
+    },
+    {
+      "cohort": "2026-10",
+      "month_index": 0,
+      "cohort_size": 414,
+      "active": 414,
+      "retention": 1
+    },
+    {
+      "cohort": "2026-10",
+      "month_index": 1,
+      "cohort_size": 414,
+      "active": 112,
+      "retention": 0.27053140096618356
+    },
+    {
+      "cohort": "2026-11",
+      "month_index": 0,
+      "cohort_size": 410,
+      "active": 410,
+      "retention": 1
+    }
+  ],
+  "segments": [
+    {
+      "segment": "Regular",
+      "customers": 951,
+      "avg_recency": 31.38590956887487,
+      "avg_frequency": 2.131440588853838,
+      "revenue_pence": 8345900
+    },
+    {
+      "segment": "At risk",
+      "customers": 844,
+      "avg_recency": 92.99881516587678,
+      "avg_frequency": 2.7191943127962084,
+      "revenue_pence": 9672700
+    },
+    {
+      "segment": "High value",
+      "customers": 392,
+      "avg_recency": 25.632653061224488,
+      "avg_frequency": 5.729591836734694,
+      "revenue_pence": 9518800
+    },
+    {
+      "segment": "New / one-time",
+      "customers": 322,
+      "avg_recency": 14.29192546583851,
+      "avg_frequency": 1,
+      "revenue_pence": 1375300
+    }
+  ],
+  "quality": [
+    {
+      "check_name": "session grain preserved",
+      "passed": 1
+    },
+    {
+      "check_name": "revenue reconciles",
+      "passed": 1
+    },
+    {
+      "check_name": "purchased items available",
+      "passed": 1
+    },
+    {
+      "check_name": "customer created before session",
+      "passed": 1
+    },
+    {
+      "check_name": "no foreign key violations",
+      "passed": 1
+    },
+    {
+      "check_name": "no missing dates",
+      "passed": 1
+    }
+  ],
+  "counts": {
+    "sessions": 98855,
+    "orders": 8984,
+    "identified_customers": 3402,
+    "identified_order_pct": 76.69189670525378
+  },
+  "trend": [
+    {
+      "day": "2026-11-23",
+      "revenue": 2097,
+      "sessions": 548,
+      "orders": 50
+    },
+    {
+      "day": "2026-11-24",
+      "revenue": 2249,
+      "sessions": 526,
+      "orders": 49
+    },
+    {
+      "day": "2026-11-25",
+      "revenue": 2168,
+      "sessions": 558,
+      "orders": 52
+    },
+    {
+      "day": "2026-11-26",
+      "revenue": 2558,
+      "sessions": 533,
+      "orders": 54
+    },
+    {
+      "day": "2026-11-27",
+      "revenue": 2610,
+      "sessions": 574,
+      "orders": 56
+    },
+    {
+      "day": "2026-11-28",
+      "revenue": 2471,
+      "sessions": 608,
+      "orders": 62
+    },
+    {
+      "day": "2026-11-29",
+      "revenue": 3061,
+      "sessions": 632,
+      "orders": 69
+    },
+    {
+      "day": "2026-11-30",
+      "revenue": 1191,
+      "sessions": 497,
+      "orders": 36
+    },
+    {
+      "day": "2026-12-01",
+      "revenue": 1081,
+      "sessions": 537,
+      "orders": 36
+    },
+    {
+      "day": "2026-12-02",
+      "revenue": 1321,
+      "sessions": 538,
+      "orders": 36
+    },
+    {
+      "day": "2026-12-03",
+      "revenue": 1593,
+      "sessions": 537,
+      "orders": 39
+    },
+    {
+      "day": "2026-12-04",
+      "revenue": 1016,
+      "sessions": 543,
+      "orders": 29
+    },
+    {
+      "day": "2026-12-05",
+      "revenue": 1404,
+      "sessions": 559,
+      "orders": 35
+    },
+    {
+      "day": "2026-12-06",
+      "revenue": 1537,
+      "sessions": 569,
+      "orders": 43
+    }
+  ],
+  "in_stock": [
+    {
+      "period": "Current",
+      "channel": "App",
+      "sessions": 1247,
+      "orders": 95,
+      "conversion": 0.07618283881315156
+    },
+    {
+      "period": "Current",
+      "channel": "Web",
+      "sessions": 1747,
+      "orders": 138,
+      "conversion": 0.07899255867200916
+    },
+    {
+      "period": "Previous",
+      "channel": "App",
+      "sessions": 1657,
+      "orders": 193,
+      "conversion": 0.11647555823777912
+    },
+    {
+      "period": "Previous",
+      "channel": "Web",
+      "sessions": 2259,
+      "orders": 197,
+      "conversion": 0.08720672864099159
+    }
+  ],
+  "stock_summary": {
+    "exposed": 786,
+    "matched": 786,
+    "gap": 3503.610037569991,
+    "expected": 4356.610037569991,
+    "observed": 853
+  }
+}
