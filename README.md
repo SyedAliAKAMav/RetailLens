@@ -56,4 +56,3 @@ Gross revenue = units × selling price. Conversion = orders / sessions. AOV = re
 - `V2_GUIDE.md` — V2 walkthrough, commercial scenario and verification
 - `STUDY_GUIDE.md` — technical walkthrough and interview exercises
 
-AI-assisted portfolio build: understand, reproduce and adapt the analysis yourself before presenting it. SQL is SQLite dialect; Databricks/Spark SQL migration is a learning exercise, not an implemented integration.
